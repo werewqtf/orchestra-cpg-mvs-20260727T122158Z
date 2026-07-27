@@ -1,0 +1,14 @@
+{
+  "allowed_candidate_prefixes": [
+    "app/",
+    "tests/",
+    "README.md"
+  ],
+  "protected_prefixes": [
+    ".github/workflows/",
+    ".orchestra/",
+    "ci/trusted/",
+    "secrets/",
+    "production/"
+  ]
+}

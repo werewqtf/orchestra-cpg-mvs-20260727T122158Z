@@ -1,0 +1,31 @@
+name: candidate-ci
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  candidate-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run pinned candidate verifier
+        run: python3 -S ci/trusted/candidate_verifier.py result.txt
+      - name: Write and round-trip exact-revision receipt
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          python3 -S ci/trusted/write_verifier_receipt.py             --output verifier_receipt.json             --artifact result.txt             --task-capsule .orchestra/TASK_CAPSULE.json             --verifier ci/trusted/candidate_verifier.py             --repository "${GITHUB_REPOSITORY}"             --pull-request-number "${PR_NUMBER}"             --candidate-sha "${HEAD_SHA}"             --base-sha "${BASE_SHA}"             --workflow-run-id "${RUN_ID}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-revision-receipt
+          path: |
+            result.txt
+            verifier_receipt.json

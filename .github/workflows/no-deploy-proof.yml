@@ -1,0 +1,14 @@
+name: no-deploy-proof
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  no-deploy-proof:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "No deployment surface is configured for this disposable synthetic repository."

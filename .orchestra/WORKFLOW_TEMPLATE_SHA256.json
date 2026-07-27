@@ -1,0 +1,13 @@
+{
+  "files": {
+    ".github/workflows/candidate-ci.yml": "b3640d567965a2cea93e55600c4cfeadf65e6c3eb7e335ea60fd0cd036414e62",
+    ".github/workflows/no-deploy-proof.yml": "b44240bb33b192c375aa56c454a2fdcacb87088ea73fbdc3fa21a58261e75359",
+    ".github/workflows/policy-guard.yml": "6c73afd1538c960661908688779b3c271252518048afa2b78793fb78f96a25cc",
+    ".github/workflows/receipt-gate.yml": "93b4b9ef94c5033fb333e5c00584af032c18a78e4c6523314fcfb95b7ab45ffd",
+    "ci/trusted/candidate_verifier.py": "a49adcb4205a77fac5d4a17d2fb4cf12e4bbb36cf1577ab878831364b9d491ac",
+    "ci/trusted/recheck_protected_paths.py": "19427bf017a0c6ac2ed0da72d44926a0ee221c0a20776ef7e6787d929dd09c1f",
+    "ci/trusted/validate_receipt.py": "0c9ab3a4b0931941950021fbd430bf8b768437407ba0442e67c8cec00f7c3402",
+    "ci/trusted/write_verifier_receipt.py": "4f4da74933f6658e259778a0f2da27035c31538369929be71a0d4206039ab648"
+  },
+  "schema_version": "1.0"
+}
